@@ -32,7 +32,7 @@ class PurchaseButton extends StatelessWidget {
             const Text('🪙', style: TextStyle(fontSize: 13)),
             const SizedBox(width: 4),
             Text(
-              '$price Rozet',
+              '$price Jeton',
               style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
             ),
           ],

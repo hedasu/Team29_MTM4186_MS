@@ -119,7 +119,12 @@ class _BadgesViewState extends State<BadgesView> {
                   habits: habitCtrl.habits,
                   selectedHabitId: badgeCtrl.selectedHabitId,
                   selectedCategory: badgeCtrl.selectedCategory,
-                  onSelectHabit: (id) => badgeCtrl.selectHabit(id),
+                  onSelectHabit: (id) {
+                    badgeCtrl.selectHabit(id);
+                    AppScope.of(context)
+                        .userDataSyncController
+                        .persistSelectedHabitFilter(id);
+                  },
                   onSelectCategory: (cat) => badgeCtrl.filterCategory(cat),
                   isDark: isDark,
                 ),
@@ -370,7 +375,7 @@ class _CompactFilterBar extends StatelessWidget {
         // Alt Kısım: Tek Yatay Filtre Satırı (Tümü, Günlük, Haftalık, Aylık, Yıllık)
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          physics: const BouncingScrollPhysics(),
+          physics: const ClampingScrollPhysics(),
           child: Row(
             children: availableCategories.map((cat) {
               final isSelected = cat == selectedCategory;
@@ -623,7 +628,7 @@ class _BadgeDetailModal extends StatelessWidget {
                     border: Border.all(color: rewardBorder),
                   ),
                   child: Text(
-                    'Ödül: +${badge.rewardCoins} Rozet',
+                    'Ödül: +${badge.rewardCoins} Jeton',
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
                       color: rewardText,

@@ -82,12 +82,12 @@ class _FaqAccordionList extends StatelessWidget {
           ),
           Divider(),
           ExpansionTile(
-            title: Text('Rozetlerimi nerede harcayabilirim?', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+            title: Text('Jetonlarımı nerede harcayabilirim?', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
             children: [
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 child: Text(
-                  'Alışkanlıklarını tamamladıkça kazandığın rozetleri Market modülünde harcayarak evcil hayvanın için lezzetli yiyecekler satın alabilir ve onu besleyerek seviye atlatabilirsin.',
+                  'Rozetlerden kazandığın jetonları Market modülünde harcayarak evcil hayvanın için lezzetli yiyecekler satın alabilir ve onu besleyerek seviye atlatabilirsin.',
                   style: TextStyle(fontSize: 13, height: 1.4),
                 ),
               ),
@@ -100,7 +100,7 @@ class _FaqAccordionList extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 child: Text(
-                  'Rozetler değerlerine göre sıralanır: Yıllık > Aylık > Haftalık > Günlük. Daha uzun vadeli disiplinler her zaman daha yüksek rozet ödülü ve prestij kazandırır.',
+                  'Rozetler değerlerine göre sıralanır: Yıllık > Aylık > Haftalık > Günlük. Daha uzun vadeli disiplinler her zaman daha yüksek jeton ödülü ve prestij kazandırır.',
                   style: TextStyle(fontSize: 13, height: 1.4),
                 ),
               ),

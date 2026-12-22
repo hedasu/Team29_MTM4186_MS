@@ -93,7 +93,7 @@ class SpecialBadge extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: 8),
-                          // +150 Rozet Ödülü
+                          // +150 Jeton Ödülü
                           Container(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 7, vertical: 2.5),
@@ -102,7 +102,7 @@ class SpecialBadge extends StatelessWidget {
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
-                              '+${badge.rewardCoins} Rozet',
+                              '+${badge.rewardCoins} Jeton',
                               style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w800,

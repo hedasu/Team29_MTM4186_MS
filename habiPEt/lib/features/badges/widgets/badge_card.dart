@@ -198,7 +198,7 @@ class _BadgeBottomStatus extends StatelessWidget {
           borderRadius: BorderRadius.circular(6),
         ),
         child: Text(
-          '+${badge.rewardCoins} Rozet',
+          '+${badge.rewardCoins} Jeton',
           style: TextStyle(
             fontSize: 10,
             fontWeight: FontWeight.w700,

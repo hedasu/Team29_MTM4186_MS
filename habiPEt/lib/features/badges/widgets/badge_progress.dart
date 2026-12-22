@@ -185,7 +185,7 @@ class _HierarchyInfoModal extends StatelessWidget {
         isDark ? AppColors.darkTextSecondary : AppColors.specialDescText;
 
     final tiers = [
-      ('🥇', 'Yıllık Rozetler', 'En prestijli ve en yüksek coin ödüllü rozetler (365 Gün).', AppColors.badgeYearly),
+      ('🥇', 'Yıllık Rozetler', 'En prestijli ve en yüksek jeton ödüllü rozetler (365 Gün).', AppColors.badgeYearly),
       ('🥈', 'Aylık Rozetler', '30 günlük istikrarlı alışkanlık tamamlama ödülleri.', AppColors.badgeMonthly),
       ('🥉', 'Haftalık Rozetler', '7 günlük periyot serisi tamamlama ödülleri.', AppColors.badgeWeekly),
       ('🏅', 'Günlük Rozetler', 'İlk gün ve başlangıç başarı rozetleri.', AppColors.badgeDaily),
