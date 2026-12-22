@@ -1,16 +1,26 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habipet/app.dart';
+import 'package:habipet/features/auth/models/user_model.dart';
 import 'package:habipet/features/pets/models/pet_model.dart';
 import 'package:habipet/features/pets/controller/pet_controller.dart';
 import 'package:habipet/features/habits/controller/habit_controller.dart';
 import 'package:habipet/features/badges/controller/badge_controller.dart';
 import 'package:habipet/features/cupboard/controller/cupboard_controller.dart';
+import 'fake_auth_repository.dart';
 
 void main() {
   group('habiPEt App Widget Smoke Test', () {
     testWidgets('App launches and displays habiPEt title and navigation',
         (WidgetTester tester) async {
-      await tester.pumpWidget(const HabiPetApp());
+      final authRepo = FakeAuthRepository(
+        initialUser: UserModel(
+          id: 'test_uid',
+          name: 'Test Kullanıcı',
+          email: 'test@habipet.app',
+          joinedDate: DateTime.now().subtract(const Duration(days: 15)),
+        ),
+      );
+      await tester.pumpWidget(HabiPetApp(authRepository: authRepo));
       await tester.pump(const Duration(milliseconds: 100));
 
       // Dismiss welcome dialog if present
@@ -28,6 +38,8 @@ void main() {
       expect(find.text('Takvim'), findsOneWidget);
       expect(find.text('Rozetler'), findsOneWidget);
       expect(find.text('Profil'), findsOneWidget);
+
+      await authRepo.dispose();
     });
   });
 
