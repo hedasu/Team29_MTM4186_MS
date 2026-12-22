@@ -83,6 +83,62 @@ class BadgeController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Oturum değiştiğinde bellekteki rozet ve jeton verilerini başlangıç durumuna döndürür.
+  void reset({List<HabitModel>? habits}) {
+    _badges = _repository.getInitialBadges();
+    _cachedHabits = habits ?? [];
+    _totalBadgeCoins = 185;
+    _selectedCategory = null;
+    _selectedHabitId = null;
+    if (_cachedHabits.isNotEmpty) {
+      _applyProgress(_cachedHabits);
+    }
+    notifyListeners();
+  }
+
+  /// Yeni kullanıcı için 0 jeton ve tüm rozetleri kilitli olarak başlatır.
+  void resetForNewUser() {
+    _badges = _repository.getFreshBadges();
+    _cachedHabits = [];
+    _totalBadgeCoins = 0;
+    _selectedCategory = null;
+    _selectedHabitId = null;
+    notifyListeners();
+  }
+
+  /// Firestore'dan yüklenen rozet, bakiye ve filtre durumunu uygular.
+  void loadState({
+    required List<BadgeModel> badges,
+    required int coins,
+    required List<HabitModel> habits,
+    String? selectedHabitId,
+  }) {
+    _badges = List<BadgeModel>.from(badges);
+    _totalBadgeCoins = coins < 0 ? 0 : coins;
+    _cachedHabits = List<HabitModel>.from(habits);
+    _selectedCategory = null;
+    _selectedHabitId = selectedHabitId;
+    notifyListeners();
+  }
+
+  /// Atomik market işlemi sonrası güncel bakiye değerini uygular.
+  void setCoins(int coins) {
+    _totalBadgeCoins = coins < 0 ? 0 : coins;
+    notifyListeners();
+  }
+
+  /// Kazanılan son rozetin başlığını döndürür (yoksa null).
+  String? get latestUnlockedBadgeTitle {
+    final unlocked = _badges.where((b) => b.isUnlocked).toList();
+    if (unlocked.isEmpty) return null;
+    unlocked.sort((a, b) {
+      final ad = a.unlockedDate ?? DateTime.fromMillisecondsSinceEpoch(0);
+      final bd = b.unlockedDate ?? DateTime.fromMillisecondsSinceEpoch(0);
+      return bd.compareTo(ad);
+    });
+    return unlocked.first.title;
+  }
+
   void _applyProgress(List<HabitModel> habits) {
     final now = DateTime.now();
     final habitCount = habits.length;

@@ -100,14 +100,37 @@ class _HabitInfoColumn extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 3),
-          Text(
-            habit.target,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 12,
-              color: Theme.of(context).textTheme.bodySmall?.color,
-            ),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  habit.target,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Theme.of(context).textTheme.bodySmall?.color,
+                  ),
+                ),
+              ),
+              if (habit.reminderTimeText != null) ...[
+                const SizedBox(width: 6),
+                Icon(
+                  Icons.alarm_rounded,
+                  size: 12,
+                  color: Theme.of(context).textTheme.bodySmall?.color,
+                ),
+                const SizedBox(width: 2),
+                Text(
+                  habit.reminderTimeText!,
+                  style: TextStyle(
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w600,
+                    color: Theme.of(context).textTheme.bodySmall?.color,
+                  ),
+                ),
+              ],
+            ],
           ),
           const SizedBox(height: 6),
           _HabitMiniProgress(habit: habit),

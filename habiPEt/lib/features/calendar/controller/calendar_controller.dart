@@ -12,9 +12,20 @@ class CalendarController extends ChangeNotifier {
   CalendarViewMode _viewMode = CalendarViewMode.monthly;
 
   CalendarController() {
+    _initToToday();
+  }
+
+  void _initToToday() {
     final now = DateTime.now();
     _selectedDate = DateTime(now.year, now.month, now.day);
     _displayedMonth = DateTime(now.year, now.month, 1);
+  }
+
+  /// Oturum değiştiğinde takvim seçimini bugüne sıfırlar.
+  void reset() {
+    _viewMode = CalendarViewMode.monthly;
+    _initToToday();
+    notifyListeners();
   }
 
   DateTime get selectedDate => _selectedDate;

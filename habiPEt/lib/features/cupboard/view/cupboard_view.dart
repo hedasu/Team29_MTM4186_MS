@@ -7,30 +7,35 @@ import '../widgets/food_inventory_card.dart';
 class CupboardView extends StatelessWidget {
   const CupboardView({super.key});
 
-  void _feed(BuildContext context, String foodId) {
-    final cupboardCtrl = AppScope.of(context).cupboardController;
+  Future<void> _feed(BuildContext context, String foodId) async {
+    final syncCtrl = AppScope.of(context).userDataSyncController;
     final petCtrl = AppScope.of(context).petController;
 
-    final food = cupboardCtrl.consumeFood(foodId);
-    if (food != null) {
-      final result = petCtrl.feedPet(
-        satietyBoost: food.satietyBoost,
-        expBoost: food.expBoost,
-      );
+    final outcome = await syncCtrl.feedPet(foodId);
+    if (!context.mounted) return;
 
-      if (result.stageEvolved) {
-        context.showAppSnackBar(
-          '🌟 EVRİM! ${petCtrl.pet.name} artık ${result.newStage.displayName} aşamasına geçti!',
-        );
-      } else if (result.leveledUp) {
-        context.showAppSnackBar(
-          '🎉 Tebrikler! ${petCtrl.pet.name} Seviye ${result.newLevel}\'e yükseldi!',
-        );
-      } else {
-        context.showAppSnackBar(
-          '${petCtrl.pet.name} afiyetle ${food.name} yedi! (+${food.expBoost} XP)',
-        );
-      }
+    if (!outcome.success || outcome.result == null) {
+      context.showAppSnackBar(
+        outcome.errorMessage ?? 'Besleme işlemi tamamlanamadı.',
+        isError: true,
+      );
+      return;
+    }
+
+    final food = outcome.result!.consumedFood;
+    final result = outcome.result!.levelUpResult;
+    if (result.stageEvolved) {
+      context.showAppSnackBar(
+        '🌟 EVRİM! ${petCtrl.pet.name} artık ${result.newStage.displayName} aşamasına geçti!',
+      );
+    } else if (result.leveledUp) {
+      context.showAppSnackBar(
+        '🎉 Tebrikler! ${petCtrl.pet.name} Seviye ${result.newLevel}\'e yükseldi!',
+      );
+    } else {
+      context.showAppSnackBar(
+        '${petCtrl.pet.name} afiyetle ${food.name} yedi! (+${food.expBoost} XP)',
+      );
     }
   }
 
@@ -107,7 +112,7 @@ class _EmptyCupboard extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'Evcil hayvanını beslemek için marketten rozetlerinle taze yiyecekler alabilirsin.',
+              'Evcil hayvanını beslemek için marketten jetonlarınla taze yiyecekler alabilirsin.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Theme.of(context).textTheme.bodySmall?.color,

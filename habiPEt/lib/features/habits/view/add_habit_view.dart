@@ -17,6 +17,7 @@ class _AddHabitViewState extends State<AddHabitView> {
   String _selectedCategory = 'Sağlık';
   IconData _selectedIcon = Icons.favorite_rounded;
   Color _selectedColor = AppColors.habitColors[0];
+  TimeOfDay? _reminderTime;
 
   static const List<String> _categories = [
     'Sağlık',
@@ -56,8 +57,9 @@ class _AddHabitViewState extends State<AddHabitView> {
 
     final habitCtrl = AppScope.of(context).habitController;
     final badgeCtrl = AppScope.of(context).badgeController;
+    final syncCtrl = AppScope.of(context).userDataSyncController;
 
-    habitCtrl.addHabit(
+    final createdHabit = habitCtrl.addHabit(
       title: title,
       target: _targetController.text.trim().isEmpty
           ? 'Her gün düzenli tekrar'
@@ -65,12 +67,20 @@ class _AddHabitViewState extends State<AddHabitView> {
       category: _selectedCategory,
       icon: _selectedIcon,
       color: _selectedColor,
+      reminderHour: _reminderTime?.hour,
+      reminderMinute: _reminderTime?.minute,
     );
+
+    if (_reminderTime != null) {
+      syncCtrl.requestNotificationPermission();
+    }
 
     // Sync badges (multi-habit rewards & per-habit progress)
     badgeCtrl.syncProgressWithHabits(
       habits: habitCtrl.habits,
     );
+    syncCtrl.persistHabit(createdHabit);
+    syncCtrl.persistBadgesAndCoins();
 
     context.showAppSnackBar('Yeni alışkanlığın eklendi! ✨');
     Navigator.of(context).pop();
@@ -108,6 +118,12 @@ class _AddHabitViewState extends State<AddHabitView> {
                   HabitColorPicker(
                     selectedColor: _selectedColor,
                     onColorChanged: (c) => setState(() => _selectedColor = c),
+                  ),
+                  const SizedBox(height: 20),
+                  _ReminderTimeSelector(
+                    reminderTime: _reminderTime,
+                    onPick: (t) => setState(() => _reminderTime = t),
+                    onClear: () => setState(() => _reminderTime = null),
                   ),
                 ],
               ),
@@ -245,6 +261,59 @@ class _IconSelectorGrid extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _ReminderTimeSelector extends StatelessWidget {
+  final TimeOfDay? reminderTime;
+  final ValueChanged<TimeOfDay> onPick;
+  final VoidCallback onClear;
+
+  const _ReminderTimeSelector({
+    required this.reminderTime,
+    required this.onPick,
+    required this.onClear,
+  });
+
+  String _format(TimeOfDay t) {
+    final h = t.hour.toString().padLeft(2, '0');
+    final m = t.minute.toString().padLeft(2, '0');
+    return '$h:$m';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: ListTile(
+        leading: const Icon(Icons.notifications_active_outlined),
+        title: const Text(
+          'Hatırlatma Saati (İsteğe bağlı)',
+          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+        ),
+        subtitle: Text(
+          reminderTime == null
+              ? 'Her gün seçtiğin saatte bildirim al'
+              : 'Her gün ${_format(reminderTime!)}',
+          style: const TextStyle(fontSize: 12),
+        ),
+        trailing: reminderTime != null
+            ? IconButton(
+                icon: const Icon(Icons.clear_rounded, size: 18),
+                tooltip: 'Hatırlatmayı kaldır',
+                onPressed: onClear,
+              )
+            : const Icon(Icons.schedule_rounded),
+        onTap: () async {
+          final picked = await showTimePicker(
+            context: context,
+            initialTime: reminderTime ?? const TimeOfDay(hour: 9, minute: 0),
+          );
+          if (picked != null) {
+            onPick(picked);
+          }
+        },
+      ),
     );
   }
 }

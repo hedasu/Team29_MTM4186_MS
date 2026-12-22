@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../core/constants/app_colors.dart';
 import '../../../core/widgets/app_scope.dart';
 import '../../../core/extensions/context_extensions.dart';
@@ -8,21 +9,18 @@ import '../widgets/food_card.dart';
 class MarketView extends StatelessWidget {
   const MarketView({super.key});
 
-  void _handleBuy(BuildContext context, FoodModel food) {
-    final badgeCtrl = AppScope.of(context).badgeController;
-    final cupboardCtrl = AppScope.of(context).cupboardController;
-    final marketCtrl = AppScope.of(context).marketController;
+  Future<void> _handleBuy(BuildContext context, FoodModel food) async {
+    final syncCtrl = AppScope.of(context).userDataSyncController;
+    final outcome = await syncCtrl.buyFood(food);
 
-    final success = marketCtrl.buyFood(
-      food: food,
-      badgeController: badgeCtrl,
-      cupboardController: cupboardCtrl,
-    );
-
-    if (success) {
+    if (!context.mounted) return;
+    if (outcome.success) {
       context.showAppSnackBar('${food.emoji} ${food.name} dolabına eklendi!');
     } else {
-      context.showAppSnackBar('Yeterli rozetin yok!', isError: true);
+      context.showAppSnackBar(
+        outcome.errorMessage ?? 'Satın alma işlemi tamamlanamadı.',
+        isError: true,
+      );
     }
   }
 
@@ -30,9 +28,10 @@ class MarketView extends StatelessWidget {
   Widget build(BuildContext context) {
     final badgeCtrl = AppScope.of(context).badgeController;
     final marketCtrl = AppScope.of(context).marketController;
+    final syncCtrl = AppScope.of(context).userDataSyncController;
 
     return ListenableBuilder(
-      listenable: badgeCtrl,
+      listenable: Listenable.merge([badgeCtrl, syncCtrl]),
       builder: (context, _) {
         final coins = badgeCtrl.totalBadgeCoins;
         return Scaffold(
@@ -45,6 +44,10 @@ class MarketView extends StatelessWidget {
               padding: const EdgeInsets.all(20),
               children: [
                 const _MarketBanner(),
+                if (syncCtrl.isMutating) ...[
+                  const SizedBox(height: 12),
+                  const LinearProgressIndicator(minHeight: 3),
+                ],
                 const SizedBox(height: 16),
                 _MarketFoodGrid(
                   foods: marketCtrl.availableFoods,
@@ -85,7 +88,7 @@ class _MarketCoinChip extends StatelessWidget {
               const Text('🪙', style: TextStyle(fontSize: 14)),
               const SizedBox(width: 4),
               Text(
-                '$coins Rozet',
+                '$coins Jeton',
                 style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w800,
@@ -121,12 +124,12 @@ class _MarketBanner extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Rozetlerini Yiyeceğe Dönüştür',
+                  'Jetonlarını Yiyeceğe Dönüştür',
                   style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
                 ),
                 SizedBox(height: 2),
                 Text(
-                  'Alışkanlıklarından kazandığın rozetlerle besin al, evcil hayvanına seviye atlat.',
+                  'Rozetlerden kazandığın jetonlarla besin al, evcil hayvanına seviye atlat.',
                   style: TextStyle(fontSize: 12),
                 ),
               ],

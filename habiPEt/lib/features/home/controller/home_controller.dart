@@ -14,4 +14,10 @@ class HomeController extends ChangeNotifier {
     _welcomeDialogShown = false;
     notifyListeners();
   }
+
+  /// Oturum değiştiğinde ana sayfa yerel durumunu başlangıç değerine döndürür.
+  void reset() {
+    _welcomeDialogShown = true;
+    notifyListeners();
+  }
 }

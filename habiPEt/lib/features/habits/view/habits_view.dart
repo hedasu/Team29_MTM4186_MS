@@ -331,6 +331,7 @@ class HabitsView extends StatelessWidget {
     final habitCtrl = AppScope.of(context).habitController;
     final badgeCtrl = AppScope.of(context).badgeController;
     final petCtrl = AppScope.of(context).petController;
+    final syncCtrl = AppScope.of(context).userDataSyncController;
 
     return ListenableBuilder(
       listenable: habitCtrl,
@@ -345,8 +346,10 @@ class HabitsView extends StatelessWidget {
           );
 
           if (confirmed == true && context.mounted) {
-            habitCtrl.deleteHabit(habit.id);
+            final archived = habitCtrl.deleteHabit(habit.id);
             badgeCtrl.syncProgressWithHabits(habits: habitCtrl.habits);
+            syncCtrl.persistHabit(archived);
+            syncCtrl.persistBadgesAndCoins();
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(
@@ -384,10 +387,13 @@ class HabitsView extends StatelessWidget {
                 _HabitsListView(
                   habits: habits,
                   onToggle: (habitId) {
-                    habitCtrl.toggleHabitCompletion(habitId, DateTime.now());
+                    final updated =
+                        habitCtrl.toggleHabitCompletion(habitId, DateTime.now());
                     badgeCtrl.syncProgressWithHabits(
                       habits: habitCtrl.habits,
                     );
+                    syncCtrl.persistHabit(updated);
+                    syncCtrl.persistBadgesAndCoins();
                   },
                   onDelete: handleDeleteHabit,
                 ),

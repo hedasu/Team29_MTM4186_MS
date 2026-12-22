@@ -24,7 +24,11 @@ class HabitSummaryCard extends StatelessWidget {
           children: [
             _SummaryHeaderRow(onAddHabit: onAddHabit),
             const SizedBox(height: 14),
-            _HabitsCompactList(habits: habits, onToggle: onToggleHabit),
+            _HabitsCompactList(
+              habits: habits,
+              onToggle: onToggleHabit,
+              onAddHabit: onAddHabit,
+            ),
           ],
         ),
       ),
@@ -59,15 +63,49 @@ class _SummaryHeaderRow extends StatelessWidget {
 class _HabitsCompactList extends StatelessWidget {
   final List<HabitModel> habits;
   final ValueChanged<String> onToggle;
+  final VoidCallback onAddHabit;
 
-  const _HabitsCompactList({required this.habits, required this.onToggle});
+  const _HabitsCompactList({
+    required this.habits,
+    required this.onToggle,
+    required this.onAddHabit,
+  });
 
   @override
   Widget build(BuildContext context) {
     if (habits.isEmpty) {
-      return const Padding(
-        padding: EdgeInsets.symmetric(vertical: 12),
-        child: Text('Henüz alışkanlık eklemediniz.'),
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColors.darkMint.withValues(alpha: 0.08),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppColors.darkMint.withValues(alpha: 0.25)),
+        ),
+        child: Column(
+          children: [
+            const Text(
+              'İlk Alışkanlığına Başla 🌱',
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              '1. günündesin! İlk alışkanlığını ekleyerek serini başlat, rozet kazan ve evcil dostunu büyüt.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 12,
+                height: 1.35,
+                color: Theme.of(context).textTheme.bodySmall?.color,
+              ),
+            ),
+            const SizedBox(height: 12),
+            FilledButton.icon(
+              onPressed: onAddHabit,
+              icon: const Icon(Icons.add_rounded, size: 18),
+              label: const Text('İlk Alışkanlığını Ekle'),
+            ),
+          ],
+        ),
       );
     }
 

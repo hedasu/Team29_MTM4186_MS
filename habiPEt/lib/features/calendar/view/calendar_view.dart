@@ -496,7 +496,7 @@ class _DayDetailsModal extends StatelessWidget {
                                     ),
                                     const SizedBox(height: 2),
                                     Text(
-                                      '+${badge.rewardCoins} Rozet Ödülü • ${badge.description}',
+                                      '+${badge.rewardCoins} Jeton Ödülü • ${badge.description}',
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
@@ -551,18 +551,25 @@ class _DayDetailsModal extends StatelessWidget {
                                 return;
                               }
 
-                              habitCtrl.toggleHabitCompletion(
+                              final syncCtrl =
+                                  AppScope.of(context).userDataSyncController;
+                              final updatedHabit =
+                                  habitCtrl.toggleHabitCompletion(
                                 habit.id,
                                 selectedDate,
                               );
                               badgeCtrl.syncProgressWithHabits(
                                 habits: habitCtrl.habits,
                               );
+                              syncCtrl.persistHabit(updatedHabit);
+                              syncCtrl.persistBadgesAndCoins();
                               // Alışkanlık tamamlandığında pet XP'si kazandır
-                              final newlyCompleted =
-                                  habit.isCompletedOnDate(selectedDate);
+                              final newlyCompleted = updatedHabit
+                                      ?.isCompletedOnDate(selectedDate) ??
+                                  false;
                               if (newlyCompleted) {
                                 petCtrl.addExp(25);
+                                syncCtrl.persistPet();
                               }
                             },
                             borderRadius: BorderRadius.circular(14),

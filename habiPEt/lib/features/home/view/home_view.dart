@@ -23,48 +23,57 @@ class _HomeViewState extends State<HomeView> {
   }
 
   void _checkWelcomeDialog() {
-    final homeCtrl = AppScope.of(context).homeController;
+    final scope = AppScope.of(context);
+    final homeCtrl = scope.homeController;
     if (!homeCtrl.welcomeDialogShown) {
       homeCtrl.markWelcomeDialogShown();
-      final petCtrl = AppScope.of(context).petController;
-      final habitCtrl = AppScope.of(context).habitController;
+      final petCtrl = scope.petController;
+      final habitCtrl = scope.habitController;
+      final badgeCtrl = scope.badgeController;
+      final authCtrl = scope.authController;
+      final userDay = authCtrl.currentUser?.daysSinceJoined ?? petCtrl.pet.ageInDays;
 
       showDialog(
         context: context,
         builder: (ctx) => WelcomeDialog(
-          currentStreak: habitCtrl.maxStreak,
+          currentStreak: habitCtrl.maxStreak > 0 ? habitCtrl.maxStreak : userDay,
           petName: petCtrl.pet.name,
-          recentBadgeTitle: '2. Hafta İstikrarı',
+          recentBadgeTitle: badgeCtrl.latestUnlockedBadgeTitle,
           onDismiss: () => Navigator.of(ctx).pop(),
         ),
       );
     }
   }
 
-  void _feedPet(String foodId) {
-    final cupboardCtrl = AppScope.of(context).cupboardController;
+  Future<void> _feedPet(String foodId) async {
+    final syncCtrl = AppScope.of(context).userDataSyncController;
     final petCtrl = AppScope.of(context).petController;
 
-    final food = cupboardCtrl.consumeFood(foodId);
-    if (food != null) {
-      final result = petCtrl.feedPet(
-        satietyBoost: food.satietyBoost,
-        expBoost: food.expBoost,
-      );
+    final outcome = await syncCtrl.feedPet(foodId);
+    if (!mounted) return;
 
-      if (result.stageEvolved) {
-        context.showAppSnackBar(
-          '🌟 EVRİM! ${petCtrl.pet.name} artık ${result.newStage.displayName} aşamasına geçti!',
-        );
-      } else if (result.leveledUp) {
-        context.showAppSnackBar(
-          '🎉 Tebrikler! ${petCtrl.pet.name} Seviye ${result.newLevel}\'e yükseldi!',
-        );
-      } else {
-        context.showAppSnackBar(
-          '${petCtrl.pet.name} afiyetle ${food.name} yedi! (+${food.expBoost} XP)',
-        );
-      }
+    if (!outcome.success || outcome.result == null) {
+      context.showAppSnackBar(
+        outcome.errorMessage ?? 'Besleme işlemi tamamlanamadı.',
+        isError: true,
+      );
+      return;
+    }
+
+    final food = outcome.result!.consumedFood;
+    final result = outcome.result!.levelUpResult;
+    if (result.stageEvolved) {
+      context.showAppSnackBar(
+        '🌟 EVRİM! ${petCtrl.pet.name} artık ${result.newStage.displayName} aşamasına geçti!',
+      );
+    } else if (result.leveledUp) {
+      context.showAppSnackBar(
+        '🎉 Tebrikler! ${petCtrl.pet.name} Seviye ${result.newLevel}\'e yükseldi!',
+      );
+    } else {
+      context.showAppSnackBar(
+        '${petCtrl.pet.name} afiyetle ${food.name} yedi! (+${food.expBoost} XP)',
+      );
     }
   }
 
@@ -117,14 +126,17 @@ class _HomeViewState extends State<HomeView> {
                 HabitSummaryCard(
                   habits: habitCtrl.habits,
                   onToggleHabit: (id) {
-                    habitCtrl.toggleHabitCompletion(id, DateTime.now());
+                    final syncCtrl = AppScope.of(context).userDataSyncController;
+                    final updatedHabit =
+                        habitCtrl.toggleHabitCompletion(id, DateTime.now());
                     badgeCtrl.syncProgressWithHabits(
                       habits: habitCtrl.habits,
                     );
-                    final habit =
-                        habitCtrl.habits.firstWhere((h) => h.id == id);
-                    if (habit.isCompletedToday) {
+                    syncCtrl.persistHabit(updatedHabit);
+                    syncCtrl.persistBadgesAndCoins();
+                    if (updatedHabit != null && updatedHabit.isCompletedToday) {
                       final result = petCtrl.addExp(25);
+                      syncCtrl.persistPet();
                       if (result.stageEvolved) {
                         context.showAppSnackBar(
                           '🌟 EVRİM! ${petCtrl.pet.name} artık ${result.newStage.displayName} aşamasına evrildi!',

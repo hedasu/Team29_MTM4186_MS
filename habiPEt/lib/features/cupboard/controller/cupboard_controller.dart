@@ -54,4 +54,39 @@ class CupboardController extends ChangeNotifier {
     notifyListeners();
     return item.food;
   }
+
+  /// Oturum değiştiğinde bellekteki dolap verilerini başlangıç durumuna döndürür.
+  void reset() {
+    _items = List<CupboardItemModel>.from(_repository.getInitialItems());
+    _isCupboardOpen = true;
+    notifyListeners();
+  }
+
+  /// Yeni kullanıcı için boş yiyecek dolabı oluşturur.
+  void resetForNewUser() {
+    _items = [];
+    _isCupboardOpen = true;
+    notifyListeners();
+  }
+
+  /// Firestore'dan yüklenen envanteri uygular.
+  void loadItems(List<CupboardItemModel> items) {
+    _items = List<CupboardItemModel>.from(items);
+    notifyListeners();
+  }
+
+  /// Atomik işlem sonrası tek bir envanter öğesini günceller veya siler.
+  void applyItemUpdate(String foodId, CupboardItemModel? updatedItem) {
+    final index = _items.indexWhere((item) => item.food.id == foodId);
+    if (updatedItem == null || updatedItem.quantity <= 0) {
+      if (index >= 0) {
+        _items.removeAt(index);
+      }
+    } else if (index >= 0) {
+      _items[index] = updatedItem;
+    } else {
+      _items.add(updatedItem);
+    }
+    notifyListeners();
+  }
 }

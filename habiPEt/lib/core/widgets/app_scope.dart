@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../services/user_data_sync_controller.dart';
 import '../theme/theme_controller.dart';
 import '../../features/auth/controller/auth_controller.dart';
 import '../../features/pets/controller/pet_controller.dart';
@@ -14,6 +15,7 @@ import '../../features/home/controller/home_controller.dart';
 class AppScope extends InheritedWidget {
   final ThemeController themeController;
   final AuthController authController;
+  final UserDataSyncController userDataSyncController;
   final PetController petController;
   final HabitController habitController;
   final BadgeController badgeController;
@@ -28,6 +30,7 @@ class AppScope extends InheritedWidget {
     super.key,
     required this.themeController,
     required this.authController,
+    required this.userDataSyncController,
     required this.petController,
     required this.habitController,
     required this.badgeController,

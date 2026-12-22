@@ -36,15 +36,17 @@ class HabitController extends ChangeNotifier {
     return completedTodayCount / habits.length;
   }
 
-  void addHabit({
+  HabitModel addHabit({
     required String title,
     required String target,
     required String category,
     required IconData icon,
     required Color color,
+    int? reminderHour,
+    int? reminderMinute,
   }) {
     final newHabit = HabitModel(
-      id: 'habit_${DateTime.now().millisecondsSinceEpoch}',
+      id: 'habit_${DateTime.now().microsecondsSinceEpoch}',
       title: title,
       target: target,
       category: category,
@@ -54,13 +56,17 @@ class HabitController extends ChangeNotifier {
       currentStreak: 0,
       bestStreak: 0,
       completedDates: const [],
+      reminderHour: reminderHour,
+      reminderMinute: reminderMinute,
     );
 
     _habits = [..._habits, newHabit];
     notifyListeners();
+    return newHabit;
   }
 
-  void toggleHabitCompletion(String habitId, DateTime date) {
+  HabitModel? toggleHabitCompletion(String habitId, DateTime date) {
+    HabitModel? updated;
     _habits = _habits.map((habit) {
       if (habit.id != habitId) return habit;
 
@@ -80,24 +86,47 @@ class HabitController extends ChangeNotifier {
 
       final newBest = newStreak > habit.bestStreak ? newStreak : habit.bestStreak;
 
-      return habit.copyWith(
+      updated = habit.copyWith(
         completedDates: updatedDates,
         currentStreak: newStreak,
         bestStreak: newBest,
       );
+      return updated!;
     }).toList();
 
     notifyListeners();
+    return updated;
   }
 
   /// Alışkanlığı siler: Aktif listelerden kaldırır ancak geçmiş günlerdeki takvim/ajanda kayıtlarını korur
-  void deleteHabit(String habitId) {
+  HabitModel? deleteHabit(String habitId) {
+    HabitModel? archived;
     _habits = _habits.map((habit) {
       if (habit.id == habitId) {
-        return habit.copyWith(isArchived: true);
+        archived = habit.copyWith(isArchived: true);
+        return archived!;
       }
       return habit;
     }).toList();
+    notifyListeners();
+    return archived;
+  }
+
+  /// Oturum değiştiğinde bellekteki alışkanlık verilerini başlangıç durumuna döndürür.
+  void reset() {
+    _habits = _repository.getPreloadedHabits();
+    notifyListeners();
+  }
+
+  /// Yeni kullanıcı için boş alışkanlık listesi ile sıfırlar.
+  void resetForNewUser() {
+    _habits = [];
+    notifyListeners();
+  }
+
+  /// Firestore'dan yüklenen alışkanlıkları ve geçmiş kayıtlarını uygular.
+  void loadHabits(List<HabitModel> habits) {
+    _habits = List<HabitModel>.from(habits);
     notifyListeners();
   }
 }

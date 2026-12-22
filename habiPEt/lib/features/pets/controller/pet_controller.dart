@@ -89,5 +89,32 @@ class PetController extends ChangeNotifier {
     _pet = _pet.copyWith(satiety: newSatiety);
     notifyListeners();
   }
+
+  /// Oturum değiştiğinde bellekteki evcil hayvan verisini başlangıç durumuna döndürür.
+  void reset() {
+    _pet = _repository.getInitialPet();
+    notifyListeners();
+  }
+
+  /// Yeni kullanıcı için 1. gün, 1. seviye, 0 XP başlangıç evcil hayvanını oluşturur.
+  void resetForNewUser({DateTime? startDate}) {
+    _pet = PetModel(
+      id: 'active_pet',
+      name: 'Mırnav',
+      type: PetType.cat,
+      level: 1,
+      currentExp: 0,
+      maxExp: 100,
+      satiety: 75,
+      appStartDate: startDate ?? DateTime.now(),
+    );
+    notifyListeners();
+  }
+
+  /// Firestore'dan yüklenen evcil hayvan durumunu uygular.
+  void loadPet(PetModel pet) {
+    _pet = pet;
+    notifyListeners();
+  }
 }
 

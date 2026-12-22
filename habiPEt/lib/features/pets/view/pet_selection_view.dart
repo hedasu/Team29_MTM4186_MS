@@ -45,9 +45,11 @@ class _PetSelectionViewState extends State<PetSelectionView> {
   }
 
   void _saveChanges() {
-    final petCtrl = AppScope.of(context).petController;
+    final scope = AppScope.of(context);
+    final petCtrl = scope.petController;
     petCtrl.changePetType(_selectedType);
     petCtrl.renamePet(_nameController.text);
+    scope.userDataSyncController.persistPet();
     context.showAppSnackBar('Evcil hayvanın güncellendi! Tüm gelişimin aktarıldı. ✨');
     Navigator.of(context).pop();
   }

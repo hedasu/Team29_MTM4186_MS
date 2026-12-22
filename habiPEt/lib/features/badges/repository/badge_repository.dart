@@ -2,6 +2,32 @@ import 'package:flutter/material.dart';
 import '../models/badge_model.dart';
 
 class BadgeRepository {
+  /// Yeni kullanıcılar için tüm rozetleri kilitli ve sıfır ilerlemeyle oluşturur.
+  List<BadgeModel> getFreshBadges() {
+    return getInitialBadges(currentStreak: 0, habitCount: 0)
+        .map(
+          (badge) => badge.copyWith(
+            currentDays: 0,
+            isUnlocked: false,
+          ),
+        )
+        .map(
+          (badge) => BadgeModel(
+            id: badge.id,
+            title: badge.title,
+            description: badge.description,
+            category: badge.category,
+            rewardCoins: badge.rewardCoins,
+            targetDays: badge.targetDays,
+            currentDays: 0,
+            icon: badge.icon,
+            isUnlocked: false,
+            unlockedDate: null,
+          ),
+        )
+        .toList();
+  }
+
   List<BadgeModel> getInitialBadges({int currentStreak = 16, int habitCount = 5}) {
     final now = DateTime.now();
 
@@ -171,7 +197,7 @@ class BadgeRepository {
       BadgeModel(
         id: 'daily_day_1',
         title: '1. Gün Kıvılcımı',
-        description: 'İlk gün görevini tamamladın ve ateşi yaktın (+5 Rozet).',
+        description: 'İlk gün görevini tamamladın ve ateşi yaktın (+5 Jeton).',
         category: BadgeCategory.daily,
         rewardCoins: 5,
         targetDays: 1,
@@ -183,7 +209,7 @@ class BadgeRepository {
       BadgeModel(
         id: 'daily_day_2',
         title: '2. Gün Kararlılığı',
-        description: 'İkinci gün devam ederek ivmeyi başlattın (+10 Rozet).',
+        description: 'İkinci gün devam ederek ivmeyi başlattın (+10 Jeton).',
         category: BadgeCategory.daily,
         rewardCoins: 10,
         targetDays: 2,
@@ -195,7 +221,7 @@ class BadgeRepository {
       BadgeModel(
         id: 'daily_day_3',
         title: '3. Gün İvmesi',
-        description: 'Üçüncü gün tamamlandı! Artık günlük kazanımın zirvede (+15 Rozet).',
+        description: 'Üçüncü gün tamamlandı! Artık günlük kazanımın zirvede (+15 Jeton).',
         category: BadgeCategory.daily,
         rewardCoins: 15,
         targetDays: 3,
