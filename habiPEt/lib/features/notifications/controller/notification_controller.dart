@@ -5,8 +5,12 @@ class NotificationController extends ChangeNotifier {
   late List<NotificationModel> _notifications;
 
   NotificationController() {
+    _notifications = _buildInitialNotifications();
+  }
+
+  List<NotificationModel> _buildInitialNotifications() {
     final now = DateTime.now();
-    _notifications = [
+    return [
       NotificationModel(
         id: 'notif_1',
         title: '🔥 16 Günlük İrade!',
@@ -26,7 +30,7 @@ class NotificationController extends ChangeNotifier {
       NotificationModel(
         id: 'notif_3',
         title: '🎖️ 2. Hafta İstikrar Rozeti!',
-        message: 'Tebrikler! 14 günlük kesintisiz serinle +75 Rozet kazandın.',
+        message: 'Tebrikler! 14 günlük kesintisiz serinle +75 Jeton kazandın.',
         timestamp: now.subtract(const Duration(days: 1)),
         isRead: true,
         type: NotificationType.badge,
@@ -40,6 +44,28 @@ class NotificationController extends ChangeNotifier {
         type: NotificationType.habit,
       ),
     ];
+  }
+
+  /// Oturum değiştiğinde bellekteki bildirimleri başlangıç durumuna döndürür.
+  void reset() {
+    _notifications = _buildInitialNotifications();
+    notifyListeners();
+  }
+
+  /// Yeni kullanıcı için 1. gün karşılama bildirimi oluşturur (sahte 16. gün verisi içermez).
+  void resetForNewUser() {
+    _notifications = [
+      NotificationModel(
+        id: 'notif_welcome',
+        title: '🌿 habiPEt\'e Hoş Geldin!',
+        message:
+            'İlk alışkanlığını ekleyerek 1. gün yolculuğuna başla ve evcil hayvanını büyüt!',
+        timestamp: DateTime.now(),
+        isRead: false,
+        type: NotificationType.habit,
+      ),
+    ];
+    notifyListeners();
   }
 
   List<NotificationModel> get notifications => List.unmodifiable(_notifications);

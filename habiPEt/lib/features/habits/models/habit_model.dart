@@ -12,6 +12,8 @@ class HabitModel {
   final int bestStreak;
   final List<DateTime> completedDates;
   final bool isArchived;
+  final int? reminderHour;
+  final int? reminderMinute;
 
   const HabitModel({
     required this.id,
@@ -25,7 +27,18 @@ class HabitModel {
     this.bestStreak = 0,
     this.completedDates = const [],
     this.isArchived = false,
+    this.reminderHour,
+    this.reminderMinute,
   });
+
+  bool get hasReminder => reminderHour != null && reminderMinute != null;
+
+  String? get reminderTimeText {
+    if (!hasReminder) return null;
+    final h = reminderHour!.toString().padLeft(2, '0');
+    final m = reminderMinute!.toString().padLeft(2, '0');
+    return '$h:$m';
+  }
 
   bool isCompletedOnDate(DateTime date) {
     return completedDates.any(
@@ -66,6 +79,9 @@ class HabitModel {
     int? bestStreak,
     List<DateTime>? completedDates,
     bool? isArchived,
+    int? reminderHour,
+    int? reminderMinute,
+    bool clearReminder = false,
   }) {
     return HabitModel(
       id: id ?? this.id,
@@ -79,6 +95,9 @@ class HabitModel {
       bestStreak: bestStreak ?? this.bestStreak,
       completedDates: completedDates ?? this.completedDates,
       isArchived: isArchived ?? this.isArchived,
+      reminderHour: clearReminder ? null : (reminderHour ?? this.reminderHour),
+      reminderMinute:
+          clearReminder ? null : (reminderMinute ?? this.reminderMinute),
     );
   }
 }
