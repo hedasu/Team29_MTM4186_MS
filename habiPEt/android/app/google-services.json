@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "107727040247",
+    "project_id": "habipet-eac6e",
+    "storage_bucket": "habipet-eac6e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:107727040247:android:1f9f8c4056f8a3f3e76df2",
+        "android_client_info": {
+          "package_name": "com.habipet.habipet"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB6Ly0OhB9KFKQ2JfkmsdCoVWpa17tcz5I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
