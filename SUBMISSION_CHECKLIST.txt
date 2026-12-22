@@ -1,9 +1,31 @@
-BEFORE SUBMISSION
-[ ] Replace author and GitHub URL placeholders in README.md
-[ ] Confirm Figma can-view permission and test the full design link
-[ ] Test Figma prototype in Present mode
-[ ] Push actual repository files to GitHub using your personal account
-[ ] Add actual GitHub repo URL to course Google Sheet
-[ ] Download repository ZIP from GitHub
-[ ] Rename ZIP to Team#_MTM4186_MS.zip using your confirmed identifier
-[ ] Upload to online.yildiz.edu.tr before the deadline
+HABIPET — FINAL SUBMISSION CHECKLIST (MTM4186, Team 29 — Şüheda Mazlum)
+
+COMPLETED IN REPOSITORY
+[x] Preserve Milestone deliverables: docs/design-justification.pdf, docs/user-flow.pdf, docs/architecture-and-protocols.pdf
+[x] Preserve Figma links and SVG assets in assets/wireframes/ and assets/mockups/
+[x] Preserve existing Git milestone history (no rebase, amend, or backdating)
+[x] Split final implementation into clean logical Git commits (no secrets, build outputs, or QA data)
+[x] Implement Firebase Authentication (email/password, anonymous guest, linkWithCredential upgrade, reset, verification, password change, secure delete)
+[x] Implement Cloud Firestore persistence, Day-1 start for new users, atomic Market purchase & feeding transactions
+[x] Publish updated habiPEt/firestore.rules in Firebase Console and verify live deletion of temporary QA accounts
+[x] Implement Android local notifications via flutter_local_notifications (with Web NoOp fallback)
+[x] Standardize Rozet (achievement award) vs Jeton (spendable currency) labels across UI
+[x] Pass flutter analyze (0 issues), flutter test (28/28 passed), and flutter build apk --debug
+[x] Update root README.md, habiPEt/README.md, habiPEt/project.md, and this checklist
+
+PENDING BEFORE FINAL SUBMISSION (MANUAL ACTIONS)
+[ ] Push local commits (7 commits ahead on main) to GitHub: https://github.com/hedasu/Team29_MTM4186_MS
+[ ] Add the real Final Report link or PDF path to root README.md (no fake placeholder link)
+[ ] Add the real Project Demo Video link to root README.md (no fake placeholder link)
+[ ] Verify Figma link permission (Anyone with the link -> Can view) in an incognito window
+[ ] Verify Figma prototype navigation in Present mode
+[ ] Update course Google Sheet with final GitHub repository URL and video/report links if required
+[ ] Visually verify in Firebase Console that temporary QA test accounts are removed from Auth and Firestore
+[ ] Download repository ZIP from GitHub (or package per instructor instructions)
+[ ] Rename submission file per the instructor's exact final naming convention (e.g., Team29_MTM4186_Final.zip if specified)
+[ ] Upload final submission to online.yildiz.edu.tr before the deadline
+
+NOTE ON UNTESTED PLATFORMS
+- iOS, macOS, Windows, and Linux are not configured in lib/firebase_options.dart and were not tested.
+- Physical Android device and release-signed APK were not tested (QA ran on Medium_Phone_API_37.0 emulator, API 37).
+- Scheduled device notifications run on Android/iOS only; Web uses NoOpLocalNotificationService.
