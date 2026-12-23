@@ -48,9 +48,19 @@ flutter test
 # 4. Run on a connected Android emulator/device
 flutter run
 
-# 5. Build debug APK
+# 5. Build debug APK (outputs build/app/outputs/flutter-apk/app-debug.apk)
 flutter build apk --debug
 ```
+
+### Installing the Debug APK (`habiPEt_Android_Debug.apk`)
+> **Note:** The packaged APK (`habiPEt_Android_Debug.apk`) is a **debug build** (debug-signed, not a release/Play Store build), intended for evaluation and emulator/device testing.
+
+- **On an Android emulator or USB-debugging device:**
+  ```bash
+  adb install -r habiPEt_Android_Debug.apk
+  ```
+- **Directly on an Android device:** Copy `habiPEt_Android_Debug.apk` to the device, tap it in the Files app, enable **Install unknown apps** when prompted, launch **habipet**, and grant notification permissions for scheduled reminders.
+- **Notes:** Requires internet access for Firebase Auth and Cloud Firestore. If a build with a different signature exists, uninstall it first. Not tested on a physical Android device or as a release-signed APK.
 
 ### Firebase Configuration
 - The repository is configured for Firebase project `habipet-eac6e` on **Android** (`android/app/google-services.json`) and **Web** (`lib/firebase_options.dart`).

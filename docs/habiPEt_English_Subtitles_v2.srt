@@ -1,0 +1,332 @@
+1
+00:00:00,350 --> 00:00:04,487
+We try many ways to build new habits.
+
+2
+00:00:04,767 --> 00:00:09,823
+But following them consistently isn't
+always easy.
+
+3
+00:00:10,103 --> 00:00:14,547
+Because habit-tracking apps are a habit in
+themselves.
+
+4
+00:00:14,827 --> 00:00:19,500
+habiPEt turns this idea into a bond with a
+virtual companion.
+
+5
+00:00:20,350 --> 00:00:22,435
+Hello, I'm Şüheda Mazlum.
+
+6
+00:00:22,715 --> 00:00:26,732
+I developed habiPEt for the Mobile
+Programming course.
+
+7
+00:00:27,012 --> 00:00:32,584
+My goal is to turn everyday goals into an
+enjoyable process rather than a
+
+8
+00:00:32,584 --> 00:00:33,500
+boring list.
+
+9
+00:00:34,350 --> 00:00:38,509
+Create an account with an email address and
+password.
+
+10
+00:00:38,789 --> 00:00:42,791
+You can also explore as a guest.
+
+11
+00:00:43,071 --> 00:00:47,387
+Sign-in offers Remember Me and password
+reset.
+
+12
+00:00:47,667 --> 00:00:53,081
+Registration includes optional details and
+privacy documents.
+
+13
+00:00:53,361 --> 00:00:56,500
+Every new account starts on day one.
+
+14
+00:00:57,350 --> 00:01:01,375
+Daily habits are at the heart of the app.
+
+15
+00:01:01,655 --> 00:01:06,686
+For example, I set two goals: drinking
+water and practicing yoga.
+
+16
+00:01:06,966 --> 00:01:11,411
+I can choose a category, icon and color for
+each goal.
+
+17
+00:01:11,691 --> 00:01:15,967
+I can also choose a time for a reminder.
+
+18
+00:01:16,247 --> 00:01:20,776
+Daily progress updates as I complete tasks.
+
+19
+00:01:21,056 --> 00:01:25,500
+Twenty-one days is an in-app progress
+milestone.
+
+20
+00:01:26,350 --> 00:01:30,119
+The calendar lets us review previous days.
+
+21
+00:01:30,399 --> 00:01:36,481
+For the selected date, completed tasks and
+unlocked badges are displayed.
+
+22
+00:01:36,761 --> 00:01:42,500
+This makes it easy to see how we have
+progressed over time.
+
+23
+00:01:43,350 --> 00:01:48,549
+Completing specific goals unlocks new
+badges.
+
+24
+00:01:48,829 --> 00:01:51,983
+There are 23 different badges in the app.
+
+25
+00:01:52,263 --> 00:01:55,843
+A badge represents an achievement.
+
+26
+00:01:56,123 --> 00:02:00,981
+Coins earned through these rewards can be
+spent in the market.
+
+27
+00:02:01,261 --> 00:02:04,500
+The two concepts are kept separate.
+
+28
+00:02:05,350 --> 00:02:09,460
+We can spend our coins on food in the
+market.
+
+29
+00:02:09,740 --> 00:02:14,207
+Each item has a different price and
+experience point value.
+
+30
+00:02:14,487 --> 00:02:17,793
+A purchase reduces the balance.
+
+31
+00:02:18,073 --> 00:02:21,468
+The food is added directly to our cupboard.
+
+32
+00:02:21,748 --> 00:02:25,500
+Purchases are prevented if there are
+insufficient coins.
+
+33
+00:02:26,350 --> 00:02:29,514
+We feed Mırnav using food from the
+cupboard.
+
+34
+00:02:29,794 --> 00:02:32,665
+Feeding consumes one item.
+
+35
+00:02:32,945 --> 00:02:36,109
+Our virtual companion gains experience
+points.
+
+36
+00:02:36,389 --> 00:02:41,467
+Daily habits, rewards and growth form a
+gamification loop.
+
+37
+00:02:41,747 --> 00:02:45,500
+We can see a tangible result of our
+progress.
+
+38
+00:02:46,350 --> 00:02:50,210
+The profile shows the longest habit streak.
+
+39
+00:02:50,490 --> 00:02:55,945
+Personal details, badge count and coin
+balance are also displayed.
+
+40
+00:02:56,225 --> 00:03:00,002
+Profile information and password can be
+changed.
+
+41
+00:03:00,282 --> 00:03:04,226
+Pet preferences can also be managed.
+
+42
+00:03:04,506 --> 00:03:07,360
+I used a green and cream color palette.
+
+43
+00:03:07,640 --> 00:03:11,500
+Light and dark themes offer the same
+functionality.
+
+44
+00:03:12,350 --> 00:03:16,327
+Each habit can have its own reminder.
+
+45
+00:03:16,607 --> 00:03:20,817
+Daily and feeding reminders are managed in
+Settings.
+
+46
+00:03:21,097 --> 00:03:25,771
+Notifications are scheduled after the
+required Android permission is
+
+47
+00:03:25,771 --> 00:03:26,321
+granted.
+
+48
+00:03:26,601 --> 00:03:30,500
+Actual notification delivery was also
+tested on an emulator.
+
+49
+00:03:31,350 --> 00:03:34,477
+Firebase Authentication verifies user
+identity.
+
+50
+00:03:34,757 --> 00:03:38,125
+Data is stored in Cloud Firestore.
+
+51
+00:03:38,405 --> 00:03:42,494
+Each member's own data is restored when
+signing in again.
+
+52
+00:03:42,774 --> 00:03:45,500
+Account deletion was also tested.
+
+53
+00:03:46,350 --> 00:03:49,026
+I developed the app with Flutter and Dart.
+
+54
+00:03:49,306 --> 00:03:51,982
+I used the Material 3 design approach.
+
+55
+00:03:52,262 --> 00:03:55,511
+The UI, controller and repository layers
+are separate.
+
+56
+00:03:55,791 --> 00:03:58,020
+Controllers manage screen state.
+
+57
+00:03:58,300 --> 00:04:00,594
+The repository layer handles data
+operations.
+
+58
+00:04:00,874 --> 00:04:04,251
+Firestore rules restrict access by user
+identity.
+
+59
+00:04:04,531 --> 00:04:08,417
+Purchases update balance and inventory
+together.
+
+60
+00:04:08,697 --> 00:04:11,500
+Android notifications are scheduled
+locally.
+
+61
+00:04:12,350 --> 00:04:15,479
+All 28 automated tests passed.
+
+62
+00:04:15,759 --> 00:04:18,143
+Static analysis found no issues.
+
+63
+00:04:18,423 --> 00:04:22,000
+The Android debug APK built successfully.
+
+64
+00:04:22,280 --> 00:04:26,876
+Account flows, persistence, purchasing and
+notifications were verified on an
+
+65
+00:04:26,876 --> 00:04:27,420
+emulator.
+
+66
+00:04:27,700 --> 00:04:31,500
+A physical device and a signed release
+build have not yet been tested.
+
+67
+00:04:32,350 --> 00:04:36,769
+The initial milestone included Figma
+designs and a prototype.
+
+68
+00:04:37,049 --> 00:04:41,135
+These formed the basis of the final app.
+
+69
+00:04:41,415 --> 00:04:45,500
+Code, Git history and documents were kept
+in the same repository.
+
+70
+00:04:46,350 --> 00:04:51,228
+With habiPEt, I aimed to make daily goals
+an enjoyable experience.
+
+71
+00:04:51,508 --> 00:04:55,860
+The result is a working mobile app that
+connects habit tracking with a
+
+72
+00:04:55,860 --> 00:04:56,979
+virtual companion.
+
+73
+00:04:57,259 --> 00:04:59,500
+Thank you for listening.

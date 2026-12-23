@@ -35,9 +35,24 @@ The full Flutter application lives in [`habiPEt/`](habiPEt/) and extends the Mil
 
 ### Final Deliverables
 - **Source Code:** [`habiPEt/`](habiPEt/)
-- **Final Report:** *Pending — link or file will be added before final submission.*
-- **Project Demo Video:** *Pending — link will be added before final submission.*
+- **Final Report (PDF):** [`docs/habiPEt_Final_Report_Team29.pdf`](docs/habiPEt_Final_Report_Team29.pdf)
+- **Project Presentation Video (V2, MP4):** [`docs/habiPEt_Final_Presentation_v2.mp4`](docs/habiPEt_Final_Presentation_v2.mp4)
+- **English Subtitles (V2, SRT):** [`docs/habiPEt_English_Subtitles_v2.srt`](docs/habiPEt_English_Subtitles_v2.srt)
+- **Android Debug APK:** `habiPEt_Android_Debug.apk` *(debug build — distributed via **GitHub Releases**, not committed directly to Git; see installation instructions below)*
 - **Submission Checklist:** [`SUBMISSION_CHECKLIST.txt`](SUBMISSION_CHECKLIST.txt)
+
+### Android APK Installation (`habiPEt_Android_Debug.apk`)
+> **Important:** `habiPEt_Android_Debug.apk` is a **debug-signed build** generated with `flutter build apk --debug` for course evaluation and testing. It is **not** a Play Store release-signed APK.
+
+- **Option 1 — Direct installation on an Android phone/tablet:**
+  1. Transfer `habiPEt_Android_Debug.apk` to the Android device.
+  2. Open the file from the Files app (if prompted, allow **Install unknown apps** for that file manager/browser).
+  3. Complete installation, open **habipet**, and allow notification permission if you want scheduled habit/pet reminders.
+- **Option 2 — Installation via ADB (emulator or USB-debugging device):**
+  ```bash
+  adb install -r habiPEt_Android_Debug.apk
+  ```
+- **Requirements:** Active internet connection for Firebase Authentication and Cloud Firestore. If an older build with a different signing key is installed, uninstall it first. Physical Android devices were not tested; QA was performed on the `Medium_Phone_API_37.0` (API 37) emulator.
 
 ### Verification Summary
 - `flutter analyze`: **0 issues**
@@ -78,8 +93,10 @@ The Figma file contains fourteen editable mobile screens (seven wireframes and s
 ---
 
 ## Final Report & Project Video
-- **Final Report:** Not yet added. *(No placeholder link is included.)*
-- **Project Video:** Not yet added. *(No placeholder link is included.)*
+- **Final Report:** [`docs/habiPEt_Final_Report_Team29.pdf`](docs/habiPEt_Final_Report_Team29.pdf)
+- **Project Video (V2):** [`docs/habiPEt_Final_Presentation_v2.mp4`](docs/habiPEt_Final_Presentation_v2.mp4)
+- **English Subtitles (V2):** [`docs/habiPEt_English_Subtitles_v2.srt`](docs/habiPEt_English_Subtitles_v2.srt)
+- **Android Debug APK:** Shared via **GitHub Releases** on [`Team29_MTM4186_MS`](https://github.com/hedasu/Team29_MTM4186_MS/releases) (`habiPEt_Android_Debug.apk`, debug-signed build; not stored in the Git tree due to size).
 
 ## Submission Notes
-Before final submission, verify the checklist in [`SUBMISSION_CHECKLIST.txt`](SUBMISSION_CHECKLIST.txt), ensure local commits are pushed to GitHub, add the real Final Report and Project Video links above, and submit the package following the course's naming and upload instructions on `online.yildiz.edu.tr`.
+Before final submission, verify the checklist in [`SUBMISSION_CHECKLIST.txt`](SUBMISSION_CHECKLIST.txt), commit and push the final documentation/media updates to GitHub, upload `habiPEt_Android_Debug.apk` to GitHub Releases, and submit the package following the course's naming and upload instructions on `online.yildiz.edu.tr`.
