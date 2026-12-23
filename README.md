@@ -38,7 +38,7 @@ The full Flutter application lives in [`habiPEt/`](habiPEt/) and extends the Mil
 - **Final Report (PDF):** [`docs/habiPEt_Final_Report_Team29.pdf`](docs/habiPEt_Final_Report_Team29.pdf)
 - **Project Presentation Video (V2, MP4):** [`docs/habiPEt_Final_Presentation_v2.mp4`](docs/habiPEt_Final_Presentation_v2.mp4)
 - **English Subtitles (V2, SRT):** [`docs/habiPEt_English_Subtitles_v2.srt`](docs/habiPEt_English_Subtitles_v2.srt)
-- **Android Debug APK:** `habiPEt_Android_Debug.apk` *(debug build — distributed via **GitHub Releases**, not committed directly to Git; see installation instructions below)*
+- **Android Debug APK (`v1.0.0`):** [`habiPEt_Android_Debug.apk` (GitHub Release v1.0.0)](https://github.com/hedasu/Team29_MTM4186_MS/releases/tag/v1.0.0) *(debug-signed build — not committed directly to Git; see installation instructions below)*
 - **Submission Checklist:** [`SUBMISSION_CHECKLIST.txt`](SUBMISSION_CHECKLIST.txt)
 
 ### Android APK Installation (`habiPEt_Android_Debug.apk`)
@@ -96,7 +96,7 @@ The Figma file contains fourteen editable mobile screens (seven wireframes and s
 - **Final Report:** [`docs/habiPEt_Final_Report_Team29.pdf`](docs/habiPEt_Final_Report_Team29.pdf)
 - **Project Video (V2):** [`docs/habiPEt_Final_Presentation_v2.mp4`](docs/habiPEt_Final_Presentation_v2.mp4)
 - **English Subtitles (V2):** [`docs/habiPEt_English_Subtitles_v2.srt`](docs/habiPEt_English_Subtitles_v2.srt)
-- **Android Debug APK:** Shared via **GitHub Releases** on [`Team29_MTM4186_MS`](https://github.com/hedasu/Team29_MTM4186_MS/releases) (`habiPEt_Android_Debug.apk`, debug-signed build; not stored in the Git tree due to size).
+- **Android Debug APK (`v1.0.0`):** Published on **GitHub Releases** — [`v1.0.0`](https://github.com/hedasu/Team29_MTM4186_MS/releases/tag/v1.0.0) (`habiPEt_Android_Debug.apk`, debug-signed build; not stored in the Git tree due to size).
 
 ## Submission Notes
-Before final submission, verify the checklist in [`SUBMISSION_CHECKLIST.txt`](SUBMISSION_CHECKLIST.txt), commit and push the final documentation/media updates to GitHub, upload `habiPEt_Android_Debug.apk` to GitHub Releases, and submit the package following the course's naming and upload instructions on `online.yildiz.edu.tr`.
+Before final submission, verify the remaining items in [`SUBMISSION_CHECKLIST.txt`](SUBMISSION_CHECKLIST.txt) (Figma permissions/prototype, Google Sheet links, Firebase Console check) and submit the package following the course's naming and upload instructions on `online.yildiz.edu.tr`.

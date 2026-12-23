@@ -14,10 +14,10 @@ COMPLETED IN REPOSITORY
 [x] Rebuild Android debug APK as habiPEt_Android_Debug.apk (171.43 MB, debug-signed; kept outside Git tree for GitHub Releases)
 [x] Add Final Report (docs/habiPEt_Final_Report_Team29.pdf), V2 Presentation Video (docs/habiPEt_Final_Presentation_v2.mp4), and English Subtitles (docs/habiPEt_English_Subtitles_v2.srt) to docs/ and link them in root README.md
 [x] Add Android debug APK installation instructions and GitHub Releases distribution note to README.md and habiPEt/README.md
+[x] Commit and push final docs/ deliverables plus updated READMEs and checklist to origin/main (commit b01c096)
+[x] Upload habiPEt_Android_Debug.apk (debug-signed build) to GitHub Releases v1.0.0: https://github.com/hedasu/Team29_MTM4186_MS/releases/tag/v1.0.0
 
 PENDING BEFORE FINAL SUBMISSION (MANUAL ACTIONS)
-[ ] Commit and push the new docs/ deliverables plus updated README.md, habiPEt/README.md, and SUBMISSION_CHECKLIST.txt to GitHub
-[ ] Upload habiPEt_Android_Debug.apk (debug-signed build) to GitHub Releases: https://github.com/hedasu/Team29_MTM4186_MS/releases
 [ ] Verify Figma link permission (Anyone with the link -> Can view) in an incognito window
 [ ] Verify Figma prototype navigation in Present mode
 [ ] Update course Google Sheet with final GitHub repository URL, video/report links, and release link if required
